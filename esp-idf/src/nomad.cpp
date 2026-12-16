@@ -1437,14 +1437,15 @@ static void cliNomad(const char* args)
 {
     if (args && strcmp(args, "help") == 0) { cliPrintf("%-*s NomadNet browser: nodes, go, bookmarks\n", CLI_HELP_COL, "nomad [...]"); return; }
     if (args && cliWantsHelp(args)) {
-        cliPrintf("nomad nodes                     heard nodes (announce drift)\n");
-        cliPrintf("nomad go [<sid>|]<hash>[:<path>]  fetch a page (default %s)\n", NOMAD_DEFAULT_PAGE);
-        cliPrintf("nomad reload                    re-fetch session 0 (bypass cache)\n");
-        cliPrintf("nomad bookmarks                 list bookmarks (first column = id)\n");
-        cliPrintf("nomad bookmark add <hash>[:<path>] <name>[ <note>]\n");
-        cliPrintf("nomad bookmark del <id | hash[:<path>]>\n");
-        cliPrintf("sessions: 0-5 web tabs, 6 LCD; bare go/reload = session 0\n");
-        cliPrintf("page bytes are logged on fetch; nav state in nomad.s<sid>.nav.*\n");
+        cliPrintf("usage: nomad [<verb> [<args>]]   (no verb = nomad nodes)\n");
+        cliPrintf("  nodes                             heard nodes (announce drift)\n");
+        cliPrintf("  go [<sid>|]<hash>[:<path>]        fetch a page (default %s)\n", NOMAD_DEFAULT_PAGE);
+        cliPrintf("  reload                            re-fetch session 0 (bypass cache)\n");
+        cliPrintf("  bookmarks                         list bookmarks (first column = id)\n");
+        cliPrintf("  bookmark add <hash>[:<path>] <name>[ <note>]\n");
+        cliPrintf("  bookmark del <id | hash[:<path>]>\n");
+        cliPrintf("  sessions: 0-5 web tabs, 6 LCD; bare go/reload = session 0\n");
+        cliPrintf("  page bytes are logged on fetch; nav state in nomad.s<sid>.nav.*\n");
         return;
     }
     /* Bare `nomad` → heard-nodes list as status. */
