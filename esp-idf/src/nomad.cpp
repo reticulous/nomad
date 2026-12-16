@@ -977,7 +977,7 @@ static void bmClaimLeaf(const char* key, const char* val)
  * so add/delete just re-walks instead of tracking which entry changed. */
 static void bookmarksClaimAll(void)
 {
-    storageForEach("s.nomad.bookmarks.", bmClaimLeaf);
+    storageForEachUnlocked("s.nomad.bookmarks.", bmClaimLeaf);
 }
 
 /* One host may be bookmarked at several paths, so a delete only releases the
@@ -1453,12 +1453,12 @@ static void cliNomad(const char* args)
 
     if (strcmp(args, "nodes") == 0) {
         s_node_rows = 0;
-        storageForEach("nomad.nodes.", nodeListLeaf);
+        storageForEachUnlocked("nomad.nodes.", nodeListLeaf);
         if (s_node_rows == 0) cliPrintf("(no nodes heard yet)\n");
         return;
     }
     if (strcmp(args, "bookmarks") == 0) {
-        storageForEach("s.nomad.bookmarks.", bookmarkListLeaf);
+        storageForEachUnlocked("s.nomad.bookmarks.", bookmarkListLeaf);
         return;
     }
     if (strncmp(args, "go", 2) == 0 && (args[2] == 0 || args[2] == ' ')) {
